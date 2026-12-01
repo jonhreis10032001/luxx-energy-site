@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxx Energy: Infraestrutura Energética</title>
+<meta name="description" content="Geração solar, armazenamento de energia (BESS), eficiência energética, monitoramento e manutenção. A Luxx Energy mantém a infraestrutura energética do seu negócio funcionando.">
+<!-- Content-Security-Policy: locked to only the origins this page actually
+     uses. The 'sha256-...' entry allowlists the one static inline script
+     below (the Three.js importmap) instead of a looser 'unsafe-inline' — if
+     that importmap's content ever changes, the browser console will show a
+     CSP violation with the new correct hash to paste in here; the import
+     will otherwise silently fail to load. -->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'sha256-CG/YkaPvnWDgivQF14wE04CFl+uBLSnKB2MOnkPj1aU=';
+  style-src 'self' https://fonts.googleapis.com;
+  font-src 'self' https://fonts.gstatic.com;
+  img-src 'self' data:;
+  connect-src 'self';
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H10L9 22L18.5 10H12.5L13 2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></symbol>
+  <symbol id="icon-lightbulb" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3 11.2c.6.4 1 1 1 1.8h4c0-.8.4-1.4 1-1.8A6 6 0 0 0 12 3z"/><path d="M9 18h6"/><path d="M10 21h4"/></symbol>
+  <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r="0.9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-factory" viewBox="0 0 24 24"><rect x="4" y="10" width="10" height="11"/><rect x="14" y="14" width="6" height="7"/><rect x="6" y="5" width="2" height="5"/><rect x="9" y="7" width="2" height="3"/></symbol>
+  <symbol id="icon-store" viewBox="0 0 24 24"><path d="M4 9l1-4h14l1 4"/><path d="M4 9v11h16V9"/><rect x="10" y="14" width="4" height="6"/></symbol>
+  <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M5 20C4 13 8 6 19 5c-1 10-6 15-14 15z"/><path d="M6 19c3-4 6-7 12-13"/></symbol>
+  <symbol id="icon-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+  <symbol id="icon-crane" viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0z"/><path d="M3 18h18"/><path d="M12 7v3"/></symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="icon-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="21" y="10" width="2" height="4" fill="currentColor" stroke="none"/><path d="M13 9l-4 4h3l-1 4 4-4h-3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="icon-trend-down" viewBox="0 0 24 24"><path d="M3 7l7 7 4-4 7 7"/><path d="M21 13v4h-4"/></symbol>
+  <symbol id="icon-trend-up" viewBox="0 0 24 24"><path d="M3 17l7-7 4 4 7-7"/><path d="M21 11V7h-4"/></symbol>
+  <symbol id="icon-broadcast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M8.5 9.5a5 5 0 0 0 0 5"/><path d="M15.5 9.5a5 5 0 0 1 0 5"/><path d="M6 7a9 9 0 0 0 0 10"/><path d="M18 7a9 9 0 0 1 0 10"/></symbol>
+  <symbol id="icon-maintenance" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M5.8 18.2l1.6-1.6M16.6 7.4l1.6-1.6"/></symbol>
+  <symbol id="icon-drafting" viewBox="0 0 24 24"><path d="M4 20V4h16"/><path d="M4 20L19 4"/><path d="M4 14h5M4 17h3"/></symbol>
+  <symbol id="icon-currency" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">$</text></symbol>
+  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 8.5-7 9-4-.5-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.3"/></symbol>
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="icon-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4.2"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M18.5 8.5l2-1.3-0.6 2.3"/></symbol>
+</svg>
+
+<div class="cursor" id="cursor"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
+<div class="progress-bar" id="progress-bar"><span id="progress-fill"></span></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><img src="img/logo.png" alt="Luxx Energy" width="772" height="385"></a>
+    <nav class="nav-links">
+      <a href="#solucoes">Soluções</a>
+      <a href="#armazenamento">Armazenamento</a>
+      <a href="#casos">Casos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="https://wa.me/5592986399418?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20solu%C3%A7%C3%B5es%20de%20energia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-small nav-cta">Fale com um especialista</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="nav-mobile">
+    <a href="#solucoes">Soluções</a>
+    <a href="#armazenamento">Armazenamento</a>
+    <a href="#casos">Casos</a>
+    <a href="#faq">Dúvidas frequentes</a>
+    <a href="https://wa.me/5592986399418?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20solu%C3%A7%C3%B5es%20de%20energia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Fale com um especialista</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero hero-pin" id="hero">
+    <div class="hero-stage">
+      <canvas class="hero-seq-canvas" id="hero-seq-canvas"></canvas>
+      <div class="hero-stage-overlay" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <span class="eyebrow">Infraestrutura energética para o seu negócio</span>
+        <h1>Energia que mantém <span class="grad-text">sua operação</span> funcionando</h1>
+        <p>Geração solar, armazenamento de energia (BESS), eficiência, monitoramento e manutenção, em um único parceiro de engenharia. Energia solar é uma das nossas soluções, não a única.</p>
+        <div class="hero-ctas">
+          <a href="https://wa.me/5592986399418?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20solu%C3%A7%C3%B5es%20de%20energia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Fale com um especialista</a>
+          <a href="#solucoes" class="btn btn-ghost btn-lg">Ver soluções ↓</a>
+        </div>
+        <div class="hero-trust">
+          <span><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Engenharia própria</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Projetos de todos os portes</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Monitoramento contínuo</span>
+        </div>
+      </div>
+
+      <div class="savings-card" id="savings-card" aria-hidden="true">
+        <div class="savings-head"><svg class="icon" aria-hidden="true"><use href="#icon-lightbulb"></use></svg>Conta de energia industrial</div>
+        <div class="savings-row">
+          <span>Antes</span>
+          <span class="savings-value savings-strike">R$ 48.000</span>
+        </div>
+        <div class="savings-row savings-after">
+          <span>Depois</span>
+          <span class="savings-value" id="savings-value">R$ 0</span>
+        </div>
+        <div class="savings-note">Exemplo ilustrativo</div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true"><span>Role para explorar</span><i></i></div>
+    </div>
+  </section>
+
+  <section id="segmentos" class="section segments-section">
+    <p class="segments-label">Infraestrutura energética para:</p>
+    <div class="segments-row">
+      <span><svg class="icon" aria-hidden="true"><use href="#icon-factory"></use></svg>Indústria</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#icon-store"></use></svg>Comércio e varejo</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#icon-leaf"></use></svg>Agronegócio</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#icon-building"></use></svg>Condomínios e prédios</span>
+      <span><svg class="icon" aria-hidden="true"><use href="#icon-crane"></use></svg>Grandes projetos</span>
+    </div>
+  </section>
+
+  <section id="solucoes" class="section solutions-section">
+    <div class="section-head reveal">
+      <span class="section-tag">Soluções</span>
+      <h2 class="split-reveal">Infraestrutura energética completa</h2>
+      <p class="section-sub">Energia solar é uma das nossas frentes: a Luxx cobre toda a cadeia, da geração à manutenção contínua.</p>
+    </div>
+    <div class="solutions-grid">
+      <button type="button" class="solution-card reveal" data-solution="geracao">
+        <span class="solution-icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg></span>
+        <div class="solution-body">
+          <h3>Geração de energia solar</h3>
+          <p>Projetos fotovoltaicos dimensionados por engenharia própria, para telhados e grandes áreas.</p>
+        </div>
+      </button>
+      <button type="button" class="solution-card reveal" data-solution="bess">
+        <span class="solution-icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-battery"></use></svg></span>
+        <div class="solution-body">
+          <h3>Armazenamento de energia (BESS)</h3>
+          <p>Baterias que garantem continuidade operacional e otimizam o uso da energia gerada.</p>
+        </div>
+      </button>
+      <button type="button" class="solution-card reveal" data-solution="eficiencia">
+        <span class="solution-icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-trend-down"></use></svg></span>
+        <div class="solution-body">
+          <h3>Eficiência energética</h3>
+          <p>Diagnóstico e redesenho do consumo para reduzir desperdício e custo operacional.</p>
+        </div>
+      </button>
+      <button type="button" class="solution-card reveal" data-solution="monitoramento">
+        <span class="solution-icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-broadcast"></use></svg></span>
+        <div class="solution-body">
+          <h3>Monitoramento inteligente</h3>
+          <p>Acompanhamento em tempo real da geração, consumo e saúde dos equipamentos.</p>
+        </div>
+      </button>
+      <button type="button" class="solution-card reveal" data-solution="manutencao">
+        <span class="solution-icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-maintenance"></use></svg></span>
+        <div class="solution-body">
+          <h3>Manutenção preventiva</h3>
+          <p>Planos de manutenção que evitam perdas de geração e prolongam a vida útil dos ativos.</p>
+        </div>
+      </button>
+      <button type="button" class="solution-card reveal" data-solution="engenharia">
+        <span class="solution-icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-drafting"></use></svg></span>
+        <div class="solution-body">
+          <h3>Engenharia de grandes projetos</h3>
+          <p>Projetos sob medida para operações de maior complexidade, do estudo à execução.</p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <section class="pin-wrap" id="geracao-pin">
+    <div class="pin-stage" id="geracao-stage">
+      <canvas class="pin-seq-canvas" id="geracao-seq-canvas"></canvas>
+      <div class="pin-overlay pin-overlay-center" aria-hidden="true"></div>
+      <div class="pin-copy pin-copy-center">
+        <span class="eyebrow center">Geração solar de perto</span>
+        <h2 class="split-reveal">LUZ SOLAR VIRA ENERGIA PARA A SUA OPERAÇÃO</h2>
+        <p>Cada célula fotovoltaica converte luz solar em energia elétrica em tempo real, 365 dias por ano.</p>
+        <div class="pin-stats">
+          <div><strong class="count-up" data-count="25" data-suffix=" anos">0</strong><span>de garantia nos módulos</span></div>
+          <div><strong class="count-up" data-count="21" data-suffix="%">0%</strong><span>de eficiência das células</span></div>
+          <div><strong class="count-up" data-count="24" data-suffix="/7">0</strong><span>geração monitorada</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="processo" class="section process-section">
+    <div class="section-head reveal">
+      <span class="section-tag">Como trabalhamos</span>
+      <h2 class="split-reveal">Metodologia de engenharia, do diagnóstico à operação</h2>
+    </div>
+    <div class="process-grid" id="process-grid">
+      <div class="process-track" aria-hidden="true"><span class="process-track-fill" id="process-track-fill"></span></div>
+      <button type="button" class="process-card reveal" data-step="0">
+        <span class="process-number">01</span>
+        <h3>Diagnóstico energético</h3>
+        <p>Análise do consumo, da infraestrutura e dos pontos de risco para continuidade operacional.</p>
+      </button>
+      <button type="button" class="process-card reveal" data-step="1">
+        <span class="process-number">02</span>
+        <h3>Projeto de engenharia</h3>
+        <p>Dimensionamento técnico da solução (geração, armazenamento e eficiência) sob medida.</p>
+      </button>
+      <button type="button" class="process-card reveal" data-step="2">
+        <span class="process-number">03</span>
+        <h3>Execução</h3>
+        <p>Instalação acompanhada por equipe própria, com acompanhamento de obra e cronograma.</p>
+      </button>
+      <button type="button" class="process-card reveal" data-step="3">
+        <span class="process-number">04</span>
+        <h3>Monitoramento contínuo</h3>
+        <p>Acompanhamento e manutenção permanentes para manter a performance ao longo do tempo.</p>
+      </button>
+    </div>
+  </section>
+
+  <section id="casos" class="section case-section">
+    <div class="section-head reveal">
+      <span class="section-tag">Casos de cliente</span>
+      <h2 class="split-reveal">O que a infraestrutura energética resolve na prática</h2>
+    </div>
+    <div class="case-card reveal">
+      <div class="case-media">
+        <img src="img/case-study.jpg" alt="Fachada de uma instalação industrial ao entardecer, com placas solares no telhado e engenheiros avaliando o sistema." loading="lazy">
+        <div class="case-media-logo"><img src="img/logo.png" alt="Luxx Energy" width="772" height="385"></div>
+      </div>
+      <div class="case-body">
+        <span class="case-tag">Exemplo ilustrativo: indústria de médio porte, Região Norte</span>
+        <div class="case-grid" id="case-grid">
+          <button class="case-point active" type="button" data-index="0" aria-pressed="true">
+            <span class="case-point-icon"><svg class="icon" aria-hidden="true"><use href="#icon-currency"></use></svg></span>
+            <div class="case-point-text">
+              <h3>Redução de custo operacional</h3>
+              <p>Geração própria combinada a eficiência energética reduziu o custo mensal de energia.</p>
+            </div>
+            <div class="case-point-stat"><span class="case-point-stat-value" data-target="18" data-prefix="-" data-suffix="%">0%</span><small>no custo mensal</small></div>
+            <span class="case-point-progress" aria-hidden="true"></span>
+          </button>
+          <button class="case-point" type="button" data-index="1" aria-pressed="false">
+            <span class="case-point-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+            <div class="case-point-text">
+              <h3>Continuidade operacional</h3>
+              <p>Armazenamento de energia (BESS) manteve processos críticos ativos durante instabilidades na rede.</p>
+            </div>
+            <div class="case-point-stat"><span class="case-point-stat-value" data-target="99.2" data-suffix="%">0%</span><small>disponibilidade</small></div>
+            <span class="case-point-progress" aria-hidden="true"></span>
+          </button>
+          <button class="case-point" type="button" data-index="2" aria-pressed="false">
+            <span class="case-point-icon"><svg class="icon" aria-hidden="true"><use href="#icon-broadcast"></use></svg></span>
+            <div class="case-point-text">
+              <h3>Visibilidade em tempo real</h3>
+              <p>Monitoramento contínuo passou a apontar perdas de geração antes que afetassem a operação.</p>
+            </div>
+            <div class="case-point-stat"><span class="case-point-stat-value" data-target="24" data-suffix="/7">0</span><small>monitorado</small></div>
+            <span class="case-point-progress" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin-wrap" id="bess-pin">
+    <div class="pin-stage" id="bess-stage">
+      <canvas class="pin-seq-canvas" id="bess-seq-canvas"></canvas>
+      <div class="pin-overlay pin-overlay-center" aria-hidden="true"></div>
+      <div class="pin-copy pin-copy-center">
+        <span class="eyebrow center">Produto em destaque</span>
+        <h2 class="split-reveal">ENERGIA GUARDADA PARA A HORA CERTA</h2>
+        <p>Armazenamento que mantém sua operação funcionando mesmo na queda de energia ou na falta de sol.</p>
+        <a href="#armazenamento" class="btn btn-primary">Conhecer o BESS</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="armazenamento" class="section storage-section">
+    <div class="storage-grid">
+      <div class="storage-copy reveal">
+        <span class="section-tag storage-featured-tag">Produto em destaque</span>
+        <h2 class="split-reveal">BESS: energia disponível quando sua operação mais precisa</h2>
+        <p>Baterias de armazenamento (BESS, sigla em inglês para Battery Energy Storage System) guardam a energia gerada para uso no momento certo: na queda de energia, no horário de pico tarifário ou na falta de sol.</p>
+        <ul class="storage-points">
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg>Continuidade em quedas e instabilidades da rede</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-trend-down"></use></svg>Otimização de custo em horários de tarifa mais alta</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-battery"></use></svg>Melhor aproveitamento da energia solar gerada</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-broadcast"></use></svg>Operação monitorada e gerenciada remotamente</li>
+        </ul>
+        <div class="storage-cta-row">
+          <a href="https://wa.me/5592986399418?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20solu%C3%A7%C3%B5es%20de%20energia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Avaliar armazenamento para meu negócio</a>
+          <button type="button" class="btn btn-ghost" id="btn-bess-advantages">Ver todas as vantagens</button>
+        </div>
+      </div>
+      <div class="storage-visual reveal">
+        <button type="button" class="storage-photo" id="storage-photo-trigger" aria-haspopup="dialog" aria-controls="bess-dialog">
+          <img src="img/bess-storage.jpg" alt="Containers de armazenamento de energia (BESS) em uma instalação industrial ao entardecer." loading="lazy">
+          <div class="storage-caption"><svg class="icon" aria-hidden="true"><use href="#icon-battery"></use></svg>Containers de armazenamento (BESS)</div>
+          <div class="storage-capacity" id="storage-capacity">
+            <div class="storage-capacity-head"><span>Capacidade em uso</span><span class="storage-capacity-value" id="storage-capacity-value">0%</span></div>
+            <div class="storage-capacity-bar"><div class="storage-capacity-fill" id="storage-capacity-fill"></div></div>
+          </div>
+          <span class="storage-click-hint"><svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>Ver vantagens do BESS</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="bess-dialog" class="bess-dialog">
+    <form method="dialog" class="bess-dialog-inner">
+      <button type="submit" class="bess-dialog-close" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      <span class="section-tag storage-featured-tag">Armazenamento de energia (BESS)</span>
+      <h3>Por que investir em armazenamento de energia</h3>
+      <p>Um sistema BESS guarda a energia excedente para liberar exatamente quando sua operação mais precisa. É o que transforma geração solar em energia disponível 24 horas por dia.</p>
+      <div class="bess-advantages-grid">
+        <div class="bess-advantage">
+          <span class="bess-advantage-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+          <h4>Continuidade operacional</h4>
+          <p>Mantém processos críticos funcionando durante quedas, picos de demanda ou instabilidades da rede elétrica.</p>
+        </div>
+        <div class="bess-advantage">
+          <span class="bess-advantage-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend-down"></use></svg></span>
+          <h4>Redução de custo com tarifa</h4>
+          <p>Armazena energia no horário mais barato e libera no horário de ponta, reduzindo o custo da conta de energia.</p>
+        </div>
+        <div class="bess-advantage">
+          <span class="bess-advantage-icon"><svg class="icon" aria-hidden="true"><use href="#icon-battery"></use></svg></span>
+          <h4>Aproveitamento da energia solar</h4>
+          <p>Evita desperdício de energia solar gerada fora do horário de consumo, usando-a quando a operação precisa.</p>
+        </div>
+        <div class="bess-advantage">
+          <span class="bess-advantage-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bolt"></use></svg></span>
+          <h4>Resposta automática a quedas</h4>
+          <p>Atua como backup sem interrupção perceptível, protegendo equipamentos e processos sensíveis.</p>
+        </div>
+        <div class="bess-advantage">
+          <span class="bess-advantage-icon"><svg class="icon" aria-hidden="true"><use href="#icon-broadcast"></use></svg></span>
+          <h4>Monitoramento e gestão remota</h4>
+          <p>Operação acompanhada em tempo real, com alertas e ajustes remotos feitos pela nossa equipe de engenharia.</p>
+        </div>
+        <div class="bess-advantage">
+          <span class="bess-advantage-icon"><svg class="icon" aria-hidden="true"><use href="#icon-drafting"></use></svg></span>
+          <h4>Escalável para o seu porte</h4>
+          <p>Dimensionado sob medida, do pequeno comércio a grandes operações industriais.</p>
+        </div>
+      </div>
+      <a href="https://wa.me/5592986399418?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20solu%C3%A7%C3%B5es%20de%20energia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary bess-dialog-cta">Falar com um especialista sobre BESS</a>
+    </form>
+  </dialog>
+
+  <dialog id="solution-dialog" class="bess-dialog">
+    <form method="dialog" class="bess-dialog-inner">
+      <button type="submit" class="bess-dialog-close" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      <div class="solution-dialog-media" id="solution-dialog-media" hidden><img id="solution-dialog-img" src="" alt=""></div>
+      <span class="section-tag" id="solution-dialog-tag"></span>
+      <h3 id="solution-dialog-title"></h3>
+      <p id="solution-dialog-intro"></p>
+      <ul class="solution-dialog-points" id="solution-dialog-points"></ul>
+      <a href="https://wa.me/5592986399418?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20solu%C3%A7%C3%B5es%20de%20energia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary bess-dialog-cta" id="solution-dialog-cta">Falar com um especialista</a>
+    </form>
+  </dialog>
+
+  <section id="camadas" class="section layers-section">
+    <div class="section-head reveal">
+      <span class="section-tag">Geração solar: como funciona</span>
+      <h2 class="split-reveal">Veja por dentro de um painel solar</h2>
+      <p class="section-sub">Role a página: o modelo se monta e se desmonta conforme você avança por cada camada.</p>
+    </div>
+
+    <div class="scrollytelling">
+      <div class="sticky-visual">
+        <div class="layers-canvas-wrap">
+          <canvas id="layers-canvas"></canvas>
+        </div>
+        <button id="btn-auto-rotate" class="btn btn-small btn-ghost visual-controls" type="button">Girar automaticamente</button>
+      </div>
+
+      <div class="scroll-steps">
+        <div class="scroll-step" data-id="vidro">
+          <span class="step-index">01</span>
+          <h3>Vidro temperado</h3>
+          <p>Camada superior, de alta transparência e resistência a impactos, granizo e variações climáticas. Protege as células sem bloquear a luz solar.</p>
+        </div>
+        <div class="scroll-step" data-id="evaSup">
+          <span class="step-index">02</span>
+          <h3>Encapsulante EVA</h3>
+          <p>Filme polimérico que sela e protege as células contra umidade, mantendo a adesão entre o vidro e as células fotovoltaicas.</p>
+        </div>
+        <div class="scroll-step" data-id="celulas">
+          <span class="step-index">03</span>
+          <h3>Células fotovoltaicas</h3>
+          <p>O coração do painel: convertem a luz solar em energia elétrica pelo efeito fotovoltaico, conectadas por finas tiras metálicas.</p>
+        </div>
+        <div class="scroll-step" data-id="evaInf">
+          <span class="step-index">04</span>
+          <h3>EVA inferior</h3>
+          <p>Segunda camada de EVA, que protege a parte de baixo das células e as une ao backsheet, garantindo isolamento e aderência.</p>
+        </div>
+        <div class="scroll-step" data-id="backsheet">
+          <span class="step-index">05</span>
+          <h3>Backsheet</h3>
+          <p>Filme isolante e impermeável na parte de baixo do painel. Protege contra umidade e isola eletricamente o conjunto.</p>
+        </div>
+        <div class="scroll-step" data-id="juncao">
+          <span class="step-index">06</span>
+          <h3>Caixa de junção</h3>
+          <p>Abriga os diodos de desvio e os conectores que levam a energia gerada do painel para o restante do sistema.</p>
+        </div>
+        <div class="scroll-step" data-id="frame">
+          <span class="step-index">07</span>
+          <h3>Moldura de alumínio</h3>
+          <p>Estrutura externa que dá rigidez ao conjunto e permite a fixação nos trilhos de montagem do telhado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="section lead-section">
+    <div class="lead-card reveal">
+      <div class="lead-copy">
+        <span class="section-tag">Fale com a Luxx</span>
+        <h2 class="split-reveal">Vamos avaliar a infraestrutura energética do seu negócio?</h2>
+        <p>Conte um pouco sobre sua operação. Nossa equipe de engenharia retorna com os próximos passos, sem custo e sem compromisso.</p>
+        <ul class="lead-points">
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Resposta pelo WhatsApp ou telefone</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Avaliação conduzida por engenharia própria</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Sem compromisso de contratação</li>
+        </ul>
+      </div>
+      <form id="lead-form" class="lead-form" novalidate>
+        <div class="field">
+          <label for="lead-nome">Nome</label>
+          <input id="lead-nome" name="nome" type="text" required placeholder="Seu nome completo">
+        </div>
+        <div class="field">
+          <label for="lead-empresa">Empresa</label>
+          <input id="lead-empresa" name="empresa" type="text" placeholder="Nome da empresa (se houver)">
+        </div>
+        <div class="field">
+          <label for="lead-telefone">Telefone / WhatsApp</label>
+          <input id="lead-telefone" name="telefone" type="tel" required placeholder="(11) 90000-0000">
+        </div>
+        <div class="field">
+          <label for="lead-email">E-mail (opcional)</label>
+          <input id="lead-email" name="email" type="email" placeholder="voce@empresa.com">
+        </div>
+        <div class="field">
+          <label for="lead-interesse">Interesse principal</label>
+          <select id="lead-interesse" name="interesse">
+            <option value="Geração solar">Geração de energia solar</option>
+            <option value="Armazenamento (BESS)">Armazenamento de energia (BESS)</option>
+            <option value="Eficiência energética">Eficiência energética</option>
+            <option value="Monitoramento">Monitoramento inteligente</option>
+            <option value="Projeto de engenharia">Projeto de engenharia / grande obra</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lead-address">Endereço / localização (opcional)</label>
+          <input id="lead-address" name="endereco" type="text" placeholder="Cidade, estado">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Falar com um especialista</button>
+        <p id="lead-form-status" class="lead-form-status" role="status"></p>
+        <p class="lead-privacy">Seus dados são usados apenas para contato sobre esta solicitação.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="beneficios" class="section benefits-section">
+    <div class="section-head reveal">
+      <span class="section-tag">Por que infraestrutura energética própria</span>
+      <h2 class="split-reveal">O que muda na sua operação</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-currency"></use></svg></span>
+        <h3>Redução de custo operacional</h3>
+        <p>Gere e gerencie sua própria energia para reduzir a dependência de custos crescentes da rede.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span>
+        <h3>Continuidade do negócio</h3>
+        <p>Armazenamento e monitoramento reduzem o impacto de quedas e instabilidades de energia.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend-up"></use></svg></span>
+        <h3>Eficiência e produtividade</h3>
+        <p>Diagnóstico energético identifica desperdícios e melhora o uso da energia na operação.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-maintenance"></use></svg></span>
+        <h3>Manutenção especializada</h3>
+        <p>Equipe própria acompanha a performance dos ativos ao longo de toda a vida útil.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="institucional" class="section about-section">
+    <div class="about-card reveal">
+      <span class="section-tag">Institucional</span>
+      <h2 class="split-reveal">A Luxx Energy</h2>
+      <p>A Luxx Energy é uma empresa de infraestrutura energética. Energia solar é uma das nossas soluções, não o centro do que fazemos. Atuamos com geração, armazenamento, eficiência, monitoramento, manutenção e engenharia de grandes projetos, com o objetivo de ser reconhecida como a principal referência em infraestrutura energética da Região Norte.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section faq-section">
+    <div class="section-head reveal">
+      <span class="section-tag">Dúvidas frequentes</span>
+      <h2 class="split-reveal">Perguntas comuns</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question" type="button">A Luxx atua só com energia solar? <svg class="icon faq-chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
+        <div class="faq-answer"><p>Não. Energia solar é uma das nossas soluções. Também atuamos com armazenamento de energia (BESS), eficiência energética, monitoramento, manutenção e engenharia de grandes projetos.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">Que tipo de cliente a Luxx atende? <svg class="icon faq-chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
+        <div class="faq-answer"><p>Empresas de diversos portes e setores: indústria, comércio, agronegócio, condomínios e grandes projetos de infraestrutura.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">Como funciona o contato depois que eu envio meus dados? <svg class="icon faq-chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></button>
+        <div class="faq-answer"><p>Nossa equipe entra em contato pelo telefone ou WhatsApp informado para entender sua operação e apresentar os próximos passos.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><img src="img/logo.png" alt="Luxx Energy" width="772" height="385"></div>
+    <nav class="footer-links">
+      <a href="#solucoes">Soluções</a>
+      <a href="#armazenamento">Armazenamento</a>
+      <a href="#casos">Casos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a href="https://wa.me/5592986399418?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20solu%C3%A7%C3%B5es%20de%20energia%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Fale com um especialista</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="js/panel-layers.js"></script>
+<script type="module" src="js/lead-form.js"></script>
+<script src="js/main.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/pin-sequences.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "site-solar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site interativo sobre energia solar: camadas do painel em 3D e simulador de telhado com Google Maps.",
+  "scripts": {
+    "start": "npx --yes serve -l 5173 ."
+  }
+}
