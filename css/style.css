@@ -406,6 +406,13 @@ ul { padding: 0; margin: 0; }
   align-items: center;
   gap: 10px;
 }
+@media (max-width: 600px) {
+  /* Centered scroll hint collided with the savings card (bottom-right)
+     on phone-width screens — it's a decorative nice-to-have, not worth
+     the overlap, so it just doesn't render below the width where the
+     two would fight for the same space. */
+  .scroll-cue { display: none; }
+}
 .scroll-cue span { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
 .scroll-cue i {
   display: block;
@@ -759,9 +766,14 @@ ul { padding: 0; margin: 0; }
   .case-card { grid-template-columns: 1fr; }
   .case-media { min-height: 220px; }
 }
-@media (max-width: 420px) {
-  /* Very narrow phones: give the stat its own full-width row below the
-     text instead of squeezing a third rail next to it. */
+@media (max-width: 600px) {
+  /* Phones: give the stat its own full-width row below the text instead
+     of squeezing a third rail next to it. The old 420px cutoff left real
+     phones (~390-430px wide) on the 3-column layout, where the stat
+     column's `auto` width sized off its un-wrapped label text and could
+     end up wider than expected on-device, crushing the middle text
+     column down to a single-word-per-line mess that didn't reproduce in
+     narrower desktop-emulated tests. */
   .case-point {
     grid-template-columns: 40px minmax(0, 1fr);
     grid-template-areas:
@@ -947,7 +959,7 @@ ul { padding: 0; margin: 0; }
 }
 .bess-advantage h4 { font-size: 0.95rem; margin: 0 0 0.35em; color: var(--navy); }
 .bess-advantage p { font-size: 0.85rem; margin: 0; }
-.bess-dialog-cta { width: 100%; justify-content: center; }
+.bess-dialog-cta { width: 100%; justify-content: center; white-space: normal; text-align: center; height: auto; min-height: 3em; }
 
 /* ---- Solution dialog: one reusable <dialog>, content swapped in by JS
    per card (see js/main.js) — a real photo when we have one for that

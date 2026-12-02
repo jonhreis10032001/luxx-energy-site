@@ -234,7 +234,10 @@
           mediaBlock.hidden = true;
           img.removeAttribute('src');
         }
-        ctaEl.textContent = `Falar com um especialista sobre ${data.tag.toLowerCase()}`;
+        // Fixed, short label — appending the service name here used to
+        // overflow the pill button on mobile for longer service names
+        // (e.g. "sobre monitoramento inteligente").
+        ctaEl.textContent = 'Falar com um especialista';
         solutionDialog.showModal();
       });
     });
